@@ -1,18 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --background: #05060a;
-  --surface: #0d0f18;
-  --surface-raised: #12141f;
-  --border: #1f2233;
-  --foreground: #f4f5f7;
-  --muted: #9a9dad;
-  --purple: #7c3aed;
-  --purple-soft: #a78bfa;
-  --teal: #14b8a6;
-  --teal-soft: #5eead4;
-  --danger: #f87171;
-  --success: #34d399;
+  --background: #f2f2f2;
+  --surface: #f2f2f2;
+  --surface-raised: #ffffff;
+  --border: rgba(25, 25, 35, 0.14);
+  --foreground: #0a0a12;
+  --muted: #60616a;
+  --purple: #00ace8;
+  --purple-soft: #00ace8;
+  --teal: #0db24b;
+  --teal-soft: #0db24b;
+  --danger: #e14645;
+  --success: #0db24b;
+  --paper: #f2f2f2;
+  --ink: #0a0a12;
+  --dark: #191923;
+  --blue: #00ace8;
+  --green: #0db24b;
+  --red: #e14645;
+  --line-soft: rgba(25, 25, 35, 0.14);
 }
 
 @theme inline {
@@ -28,13 +35,84 @@
   --color-teal-soft: var(--teal-soft);
   --color-danger: var(--danger);
   --color-success: var(--success);
-  --font-sans: var(--font-latin);
+  --font-sans: var(--font-body-latin);
+  --font-display: var(--font-display-latin);
   --font-arabic: var(--font-arabic);
 }
 
+* {
+  border-color: var(--line-soft);
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body-latin), "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+[dir="rtl"] body {
+  font-family: var(--font-arabic), system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display-latin), "Arial Narrow", Arial, sans-serif;
+  letter-spacing: -0.025em;
+}
+
+[dir="rtl"] h1,
+[dir="rtl"] h2,
+[dir="rtl"] h3,
+[dir="rtl"] h4,
+[dir="rtl"] h5,
+[dir="rtl"] h6 {
+  font-family: var(--font-arabic), system-ui, sans-serif;
+  letter-spacing: 0;
+  line-height: 1.22;
+}
+
+/* Arabic glyphs must stay joined even when a shared component uses Latin display utilities. */
+[dir="rtl"] :is(h1, h2, h3, h4, h5, h6, p, a, button, span, label) {
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+::selection {
+  background: var(--blue);
+  color: var(--ink);
+}
+
+button,
+a,
+input {
+  transition-property: color, background-color, border-color, box-shadow, transform, opacity;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+button:active,
+a:active {
+  transform: scale(0.985);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 3px;
 }
 
 /* Keeps numerals and math expressions left-to-right even inside an RTL (Arabic) flow. */
@@ -44,13 +122,201 @@ body {
   display: inline-block;
 }
 
+/* Compatibility names retained so existing features continue to render. */
 .gradient-brand {
-  background-image: linear-gradient(135deg, var(--purple) 0%, var(--teal) 100%);
+  background: var(--ink);
 }
 
 .text-gradient-brand {
-  background-image: linear-gradient(135deg, var(--purple-soft) 0%, var(--teal-soft) 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
+  background: none;
+  color: var(--ink);
+}
+
+.signal-shell {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.signal-eyebrow {
+  font-family: var(--font-body-latin), "Helvetica Neue", Arial, sans-serif;
+  color: #767780;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .signal-eyebrow {
+  font-family: var(--font-arabic), system-ui, sans-serif;
+  letter-spacing: 0;
+}
+
+.signal-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: clamp(34rem, 69vh, 43rem);
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.signal-hero::before,
+.signal-hero::after {
+  position: absolute;
+  z-index: -1;
+  content: "";
+  width: 70vw;
+  height: 23rem;
+  border: 2px solid rgba(0, 172, 232, 0.1);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.signal-hero::before {
+  inset-inline-start: -14vw;
+  top: 45%;
+  transform: rotate(8deg);
+}
+
+.signal-hero::after {
+  inset-inline-end: -18vw;
+  top: 38%;
+  transform: rotate(-9deg);
+}
+
+.signal-display {
+  max-width: 15ch;
+  font-size: clamp(3.25rem, 8.5vw, 6.5rem);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+[dir="rtl"] .signal-display {
+  max-width: 13ch;
+  font-size: clamp(2.75rem, 7vw, 5.5rem);
+  letter-spacing: 0;
+  line-height: 1.18;
+  text-transform: none;
+}
+
+.signal-button-primary,
+.signal-button-secondary {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  padding: 0.875rem 1.375rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+[dir="rtl"] .signal-button-primary,
+[dir="rtl"] .signal-button-secondary {
+  letter-spacing: 0;
+}
+
+.signal-button-primary {
+  background: var(--ink);
+  color: var(--paper);
+  box-shadow: 0 10px 30px rgba(10, 10, 18, 0.18);
+}
+
+.signal-button-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(10, 10, 18, 0.24);
+}
+
+.signal-button-secondary {
+  border: 1px solid var(--ink);
+  color: var(--ink);
+}
+
+.signal-button-secondary:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.signal-grid {
+  border-top: 1px solid var(--line-soft);
+  border-inline-start: 1px solid var(--line-soft);
+}
+
+.signal-card {
+  position: relative;
+  min-height: 19rem;
+  border-inline-end: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+  background: transparent;
+}
+
+.signal-card:hover {
+  background: rgba(255, 255, 255, 0.48);
+}
+
+.signal-card::before {
+  position: absolute;
+  top: -1px;
+  inset-inline-start: 0;
+  width: 2.75rem;
+  height: 2px;
+  background: var(--card-accent, var(--blue));
+  content: "";
+}
+
+.signal-marquee-track {
+  display: flex;
+  width: max-content;
+  direction: ltr;
+  animation: signal-marquee 28s linear infinite;
+}
+
+@keyframes signal-marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.signal-dark-grid {
+  background-color: var(--dark);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 48px 48px;
+  color: var(--paper);
+}
+
+@media (max-width: 767px) {
+  .signal-hero {
+    min-height: 34rem;
+  }
+
+  .signal-card {
+    min-height: 15rem;
+  }
+
+  .signal-button-primary,
+  .signal-button-secondary {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
 }

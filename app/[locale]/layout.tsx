@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Geist } from "next/font/google";
-import { Tajawal } from "next/font/google";
+import { Archivo, IBM_Plex_Sans_Arabic, Space_Grotesk } from "next/font/google";
 import "../globals.css";
 import { LOCALES, hasLocale, directionForLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
@@ -8,11 +7,20 @@ import { notFound } from "next/navigation";
 import { NavBar } from "@/components/layout/nav-bar";
 import { Footer } from "@/components/layout/footer";
 
-const latinFont = Geist({ variable: "--font-latin", subsets: ["latin"] });
-const arabicFont = Tajawal({
+const bodyFont = Archivo({
+  variable: "--font-body-latin",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+const displayFont = Space_Grotesk({
+  variable: "--font-display-latin",
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+});
+const arabicFont = IBM_Plex_Sans_Arabic({
   variable: "--font-arabic",
   subsets: ["arabic"],
-  weight: ["400", "500", "700"],
+  weight: ["400", "500", "600", "700"],
 });
 
 export function generateStaticParams() {
@@ -41,12 +49,9 @@ export default async function RootLayout({
     <html
       lang={locale}
       dir={direction}
-      className={`${latinFont.variable} ${arabicFont.variable} h-full antialiased`}
+      className={`${bodyFont.variable} ${displayFont.variable} ${arabicFont.variable} h-full antialiased`}
     >
-      <body
-        className="min-h-full flex flex-col bg-background text-foreground"
-        style={{ fontFamily: locale === "ar" ? "var(--font-arabic)" : "var(--font-latin)" }}
-      >
+      <body className="min-h-full flex flex-col bg-background text-foreground">
         <NavBar locale={locale} dict={dict} />
         <main className="flex-1">{children}</main>
         <Footer locale={locale} dict={dict} />

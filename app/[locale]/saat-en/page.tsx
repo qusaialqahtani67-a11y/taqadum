@@ -14,9 +14,14 @@ export default async function SaatEnglishPage({ params }: { params: Promise<{ lo
   const trackDict = await getDictionary(track.locale);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-16" dir={track.direction} lang={track.locale}>
-      <h1 className="text-3xl font-bold tracking-tight mb-2">{track.name}</h1>
-      <p className="text-muted mb-8">{t(trackDict, "track.chooseSubject")}</p>
+    <div className="signal-shell py-16 sm:py-24" dir={track.direction} lang={track.locale}>
+      <header className="mb-12 border-b border-border pb-10">
+        <span className="signal-eyebrow">{"//"} {track.code}</span>
+        <h1 className="mt-5 max-w-[15ch] text-[clamp(2.75rem,7vw,5rem)] font-bold uppercase leading-[0.92] tracking-[-0.04em]">
+          {track.name}
+        </h1>
+        <p className="mt-5 max-w-[50ch] text-muted">{t(trackDict, "track.chooseSubject")}</p>
+      </header>
       <SubjectGrid trackCode="saat_en" locale={locale} />
     </div>
   );

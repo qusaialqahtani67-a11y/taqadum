@@ -13,10 +13,15 @@ const prismaRuntime = await readFile(
   new URL("../lib/db/prisma.ts", import.meta.url),
   "utf8",
 );
+const vercelConfig = JSON.parse(
+  await readFile(new URL("../vercel.json", import.meta.url), "utf8"),
+);
 
-test("Vercel build generates the ignored Prisma client before Next.js compiles", () => {
+test("local and Vercel builds generate Prisma before Next.js compiles", () => {
+  assert.match(packageJson.scripts.build, /^prisma generate\s*&&\s*next build$/);
+  assert.equal(vercelConfig.buildCommand, "npm run vercel-build");
   assert.match(
-    packageJson.scripts.build,
+    packageJson.scripts["vercel-build"],
     /^node scripts\/ensure-production-schema\.mjs\s*&&\s*prisma generate\s*&&\s*next build$/,
   );
 });

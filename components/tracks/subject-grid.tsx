@@ -17,7 +17,7 @@ export async function SubjectGrid({ trackCode, locale }: { trackCode: TrackCode;
 
   return (
     <div
-      className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+      className="signal-grid grid sm:grid-cols-2"
       dir={track.direction}
       lang={track.locale}
     >

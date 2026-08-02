@@ -8,7 +8,7 @@ export function SubmitButton({ children }: { children: React.ReactNode }) {
     <button
       type="submit"
       disabled={pending}
-      className="w-full rounded-full gradient-brand px-6 py-3 font-medium text-white disabled:opacity-60 disabled:cursor-not-allowed"
+      className="signal-button-primary w-full disabled:cursor-not-allowed disabled:opacity-60"
     >
       {children}
     </button>

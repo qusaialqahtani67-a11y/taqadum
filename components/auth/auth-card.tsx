@@ -1,8 +1,11 @@
 export function AuthCard({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="mx-auto max-w-md px-4 sm:px-6 py-16">
-      <div className="rounded-2xl border border-border bg-surface p-8">
-        <h1 className="text-2xl font-bold mb-6">{title}</h1>
+    <div className="signal-shell py-16 sm:py-24">
+      <div className="mx-auto max-w-lg border border-border bg-surface-raised p-7 sm:p-10">
+        <div className="mb-7 h-0.5 w-12 bg-purple" aria-hidden />
+        <h1 className="mb-8 text-[clamp(2rem,5vw,3rem)] font-bold uppercase leading-[0.95] tracking-[-0.035em]">
+          {title}
+        </h1>
         {children}
       </div>
     </div>
@@ -14,8 +17,10 @@ export function FormMessage({ text, tone = "error" }: { text?: string; tone?: "e
   return (
     <p
       role="alert"
-      className={`mb-4 rounded-lg px-4 py-2.5 text-sm ${
-        tone === "error" ? "bg-danger/10 text-danger" : "bg-success/10 text-success"
+      className={`mb-5 border px-4 py-3 text-sm ${
+        tone === "error"
+          ? "border-danger/30 bg-danger/8 text-danger"
+          : "border-success/30 bg-success/8 text-success"
       }`}
     >
       {text}

@@ -25,7 +25,7 @@ export function Field({
         minLength={minLength}
         autoComplete={autoComplete}
         defaultValue={defaultValue}
-        className="w-full rounded-lg border border-border bg-surface-raised px-4 py-2.5 text-foreground placeholder:text-muted focus:outline-none focus:ring-2 focus:ring-purple-soft"
+        className="w-full border border-border bg-surface-raised px-4 py-3 text-foreground placeholder:text-muted focus:border-purple focus:outline-none focus:ring-0"
       />
     </label>
   );
