@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+:root {
+  --background: #05060a;
+  --surface: #0d0f18;
+  --surface-raised: #12141f;
+  --border: #1f2233;
+  --foreground: #f4f5f7;
+  --muted: #9a9dad;
+  --purple: #7c3aed;
+  --purple-soft: #a78bfa;
+  --teal: #14b8a6;
+  --teal-soft: #5eead4;
+  --danger: #f87171;
+  --success: #34d399;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-border: var(--border);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-purple: var(--purple);
+  --color-purple-soft: var(--purple-soft);
+  --color-teal: var(--teal);
+  --color-teal-soft: var(--teal-soft);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--font-latin);
+  --font-arabic: var(--font-arabic);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+/* Keeps numerals and math expressions left-to-right even inside an RTL (Arabic) flow. */
+.ltr-embed {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+.gradient-brand {
+  background-image: linear-gradient(135deg, var(--purple) 0%, var(--teal) 100%);
+}
+
+.text-gradient-brand {
+  background-image: linear-gradient(135deg, var(--purple-soft) 0%, var(--teal-soft) 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
