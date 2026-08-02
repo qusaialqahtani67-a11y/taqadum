@@ -10,6 +10,7 @@ export async function NavBar({ locale, dict }: { locale: Locale; dict: Dictionar
 
   const links = [
     { href: `/${locale}`, label: t(dict, "nav.home") },
+    { href: `/${locale}/agents`, label: t(dict, "nav.agents") },
     { href: `/${locale}/gat-ar`, label: t(dict, "nav.gatArabic") },
     { href: `/${locale}/gat-en`, label: t(dict, "nav.gatEnglish") },
     { href: `/${locale}/saat-ar`, label: t(dict, "nav.saatArabic") },

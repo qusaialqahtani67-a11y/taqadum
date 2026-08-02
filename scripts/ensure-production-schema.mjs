@@ -23,6 +23,7 @@ const coreTables = [
 // core tables above so it can be layered onto an already-provisioned
 // Supabase database without touching existing tables or data.
 const subscriptionTables = ["Purchase", "PaymentEvent", "SubscriptionEntitlement"];
+const agentTables = ["AgentDocument", "AgentChunk"];
 
 const connectionString =
   process.env.POSTGRES_URL_NON_POOLING ??
@@ -92,6 +93,12 @@ try {
     label: "subscription entitlement",
     tableNames: subscriptionTables,
     migrationPath: "../prisma/migrations/20260802060000_add_subscription_entitlements/migration.sql",
+  });
+
+  await ensureTableGroup({
+    label: "isolated study-agent knowledge",
+    tableNames: agentTables,
+    migrationPath: "../prisma/migrations/20260802070000_add_isolated_study_agents/migration.sql",
   });
 } finally {
   await client.end();

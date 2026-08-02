@@ -31,7 +31,8 @@
     "login": "Log In",
     "register": "Sign Up",
     "logout": "Log Out",
-    "pricing": "Pricing"
+    "pricing": "Pricing",
+    "agents": "Study Agents"
   },
   "home": {
     "heroTitle": "Prepare Smarter. Achieve Higher.",
@@ -171,6 +172,20 @@
     "checkoutUnavailableTitle": "Checkout isn't available yet",
     "checkoutUnavailableBody": "Online payment isn't connected to TAQADUM yet, so subscriptions can't be purchased on this page right now. Pricing will be published here once a payment provider is configured.",
     "backHome": "Back to home"
+  },
+  "agents": {
+    "catalogTitle": "Specialized Study Agents",
+    "catalogBody": "Six isolated study areas. Every agent retrieves only its own reviewed sources and always cites the original file and page or timestamp.",
+    "openAgent": "Open agent",
+    "agentTitle": "{name}",
+    "agentBody": "This study area is isolated from every other exam and subject. Arabic and English use separate reviewed retrieval namespaces.",
+    "subscriptionRequired": "An active 30-day subscription is required to use this agent.",
+    "providerStatus": "Provider status",
+    "providerNotConfigured": "The AI chat provider is not configured yet. No answer will be fabricated. Approved PDFs and reviewed translations can be connected here once the provider is selected.",
+    "dataPolicy": "Data isolation",
+    "dataPolicyBody": "SAAT and GAT data never mix. Mathematics, Physics, Chemistry, Biology, GAT Arabic, and GAT English each have an independent knowledge namespace.",
+    "languages": "Languages",
+    "backCatalog": "All study agents"
   },
   "legal": {
     "disclaimer": "TAQADUM is an independent exam-preparation platform and is not affiliated with, sponsored by, or endorsed by Qiyas or the official testing authority.",

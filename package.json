@@ -8,7 +8,7 @@
     "vercel-build": "node scripts/ensure-production-schema.mjs && prisma generate && next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "tsx --test tests/subscription-domain.test.ts tests/vercel-build-config.test.mjs"
+    "test": "tsx --test tests/agents-registry.test.ts tests/subscription-domain.test.ts tests/vercel-build-config.test.mjs"
   },
   "dependencies": {
     "@libsql/client": "^0.17.4",
