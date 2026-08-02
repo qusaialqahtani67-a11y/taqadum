@@ -18,14 +18,45 @@ export const TRACKS = [
     locale: "en" as const,
     direction: "ltr" as const,
   },
+  {
+    code: "saat_ar",
+    slug: "saat-ar",
+    name: "SAAT Arabic",
+    nameAr: "التحصيلي - عربي",
+    locale: "ar" as const,
+    direction: "rtl" as const,
+  },
+  {
+    code: "saat_en",
+    slug: "saat-en",
+    name: "SAAT English",
+    nameAr: "التحصيلي - إنجليزي",
+    locale: "en" as const,
+    direction: "ltr" as const,
+  },
 ] as const;
 export type TrackCode = (typeof TRACKS)[number]["code"];
 export type TrackSlug = (typeof TRACKS)[number]["slug"];
 
-export const SECTIONS = ["verbal", "quantitative"] as const;
+export const SECTIONS = [
+  "verbal",
+  "quantitative",
+  "physics",
+  "mathematics",
+  "biology",
+  "chemistry",
+] as const;
 export type SectionCode = (typeof SECTIONS)[number];
 
-export const TOPICS: Record<SectionCode, Record<TrackCode, readonly string[]>> = {
+/** Which sections belong to which track — GAT is verbal/quantitative, SAAT is the four science subjects. */
+export const TRACK_SECTIONS: Record<TrackCode, readonly SectionCode[]> = {
+  gat_ar: ["verbal", "quantitative"],
+  gat_en: ["verbal", "quantitative"],
+  saat_ar: ["physics", "mathematics", "biology", "chemistry"],
+  saat_en: ["physics", "mathematics", "biology", "chemistry"],
+};
+
+export const TOPICS: Record<SectionCode, Partial<Record<TrackCode, readonly string[]>>> = {
   verbal: {
     gat_ar: ["analogy", "sentence_completion", "contextual_error", "reading_comprehension"],
     gat_en: ["analogy", "sentence_completion", "contextual_usage", "reading_comprehension"],
@@ -33,6 +64,22 @@ export const TOPICS: Record<SectionCode, Record<TrackCode, readonly string[]>> =
   quantitative: {
     gat_ar: ["arithmetic", "algebra", "geometry", "comparison", "data_analysis"],
     gat_en: ["arithmetic", "algebra", "geometry", "comparison", "data_analysis"],
+  },
+  physics: {
+    saat_ar: ["mechanics", "energy_and_work", "electricity_and_magnetism", "waves_and_optics", "modern_physics"],
+    saat_en: ["mechanics", "energy_and_work", "electricity_and_magnetism", "waves_and_optics", "modern_physics"],
+  },
+  mathematics: {
+    saat_ar: ["algebra", "geometry", "calculus", "statistics_and_probability", "trigonometry"],
+    saat_en: ["algebra", "geometry", "calculus", "statistics_and_probability", "trigonometry"],
+  },
+  biology: {
+    saat_ar: ["cell_biology", "genetics", "human_physiology", "ecology", "evolution"],
+    saat_en: ["cell_biology", "genetics", "human_physiology", "ecology", "evolution"],
+  },
+  chemistry: {
+    saat_ar: ["atomic_structure", "chemical_bonding", "stoichiometry", "acids_and_bases", "organic_chemistry"],
+    saat_en: ["atomic_structure", "chemical_bonding", "stoichiometry", "acids_and_bases", "organic_chemistry"],
   },
 };
 

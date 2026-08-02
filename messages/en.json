@@ -23,7 +23,8 @@
     "home": "Home",
     "gatArabic": "GAT Arabic",
     "gatEnglish": "GAT English",
-    "saat": "SAAT",
+    "saatArabic": "SAAT Arabic",
+    "saatEnglish": "SAAT English",
     "practice": "Practice",
     "dashboard": "Progress",
     "admin": "Admin",
@@ -41,8 +42,10 @@
     "gatArDesc": "Arabic verbal + quantitative reasoning practice, in Arabic.",
     "gatEnTitle": "GAT English",
     "gatEnDesc": "English verbal + quantitative reasoning practice, in English.",
-    "saatTitle": "SAAT",
-    "saatDesc": "Achievement test practice — coming soon.",
+    "saatArTitle": "SAAT Arabic",
+    "saatArDesc": "Achievement test practice for Physics, Mathematics, Biology, and Chemistry, in Arabic.",
+    "saatEnTitle": "SAAT English",
+    "saatEnDesc": "Achievement test practice for Physics, Mathematics, Biology, and Chemistry, in English.",
     "enterTrack": "Enter"
   },
   "auth": {
@@ -101,10 +104,12 @@
     "verbal": "Verbal",
     "quantitative": "Quantitative",
     "chooseSection": "Choose a section",
+    "chooseSubject": "Choose a subject",
     "chooseTopic": "Choose a topic",
     "allTopics": "All topics",
     "startPractice": "Start Practice",
-    "startExam": "Start Mock Exam"
+    "startExam": "Start Mock Exam",
+    "subjectComingSoon": "Practice questions and explanations for this subject are coming soon."
   },
   "practice": {
     "question": "Question",

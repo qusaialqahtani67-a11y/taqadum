@@ -12,7 +12,8 @@ export async function NavBar({ locale, dict }: { locale: Locale; dict: Dictionar
     { href: `/${locale}`, label: t(dict, "nav.home") },
     { href: `/${locale}/gat-ar`, label: t(dict, "nav.gatArabic") },
     { href: `/${locale}/gat-en`, label: t(dict, "nav.gatEnglish") },
-    { href: `/${locale}/saat`, label: t(dict, "nav.saat") },
+    { href: `/${locale}/saat-ar`, label: t(dict, "nav.saatArabic") },
+    { href: `/${locale}/saat-en`, label: t(dict, "nav.saatEnglish") },
     ...(user ? [{ href: `/${locale}/dashboard`, label: t(dict, "nav.dashboard") }] : []),
     ...(user?.role === "admin" ? [{ href: `/${locale}/admin`, label: t(dict, "nav.admin") }] : []),
   ];

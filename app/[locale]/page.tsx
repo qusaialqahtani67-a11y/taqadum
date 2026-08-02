@@ -3,6 +3,7 @@ import { hasLocale, type Locale } from "@/lib/i18n/config";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { t } from "@/lib/i18n/t";
 import { notFound } from "next/navigation";
+import { TrackCard } from "@/components/ui/track-card";
 
 export default async function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
@@ -33,7 +34,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 grid gap-6 sm:grid-cols-3">
+      <section className="mx-auto max-w-6xl px-4 sm:px-6 pb-24 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <TrackCard
           href={`/${locale}/gat-ar`}
           title={t(dict, "home.gatArTitle")}
@@ -49,57 +50,20 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
           accent="teal"
         />
         <TrackCard
-          href={`/${locale}/saat`}
-          title={t(dict, "home.saatTitle")}
-          description={t(dict, "home.saatDesc")}
-          cta={t(dict, "common.comingSoon")}
-          accent="muted"
-          disabled
+          href={`/${locale}/saat-ar`}
+          title={t(dict, "home.saatArTitle")}
+          description={t(dict, "home.saatArDesc")}
+          cta={t(dict, "home.enterTrack")}
+          accent="purple"
+        />
+        <TrackCard
+          href={`/${locale}/saat-en`}
+          title={t(dict, "home.saatEnTitle")}
+          description={t(dict, "home.saatEnDesc")}
+          cta={t(dict, "home.enterTrack")}
+          accent="teal"
         />
       </section>
     </div>
   );
-}
-
-function TrackCard({
-  href,
-  title,
-  description,
-  cta,
-  accent,
-  disabled,
-}: {
-  href: string;
-  title: string;
-  description: string;
-  cta: string;
-  accent: "purple" | "teal" | "muted";
-  disabled?: boolean;
-}) {
-  const accentClass =
-    accent === "purple" ? "text-purple-soft" : accent === "teal" ? "text-teal-soft" : "text-muted";
-
-  const content = (
-    <div className="h-full rounded-2xl border border-border bg-surface p-6 flex flex-col gap-3 transition-colors hover:border-purple-soft/60">
-      <span
-        className={`inline-block h-2.5 w-2.5 rounded-sm rotate-45 ${
-          accent === "purple" ? "bg-purple" : accent === "teal" ? "bg-teal" : "bg-border"
-        }`}
-        aria-hidden
-      />
-      <h2 className="text-xl font-semibold">{title}</h2>
-      <p className="text-sm text-muted flex-1">{description}</p>
-      <span className={`text-sm font-medium ${accentClass}`}>{cta} →</span>
-    </div>
-  );
-
-  if (disabled) {
-    return (
-      <div aria-disabled className="opacity-60 cursor-not-allowed">
-        {content}
-      </div>
-    );
-  }
-
-  return <Link href={href}>{content}</Link>;
 }
