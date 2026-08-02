@@ -4,7 +4,6 @@ import {
   AGENT_IDS,
   deriveNamespace,
   listAllNamespaces,
-  type AgentId,
 } from "../lib/agents/registry.ts";
 import {
   agentsShareAnyNamespace,
@@ -21,9 +20,32 @@ import {
   validatePdfUpload,
 } from "../lib/agents/validation.ts";
 
-test("all six agents own unique namespaces and every pair is isolated", () => {
+test("the active registry is exactly four SAAT agents", () => {
+  assert.equal(AGENT_IDS.length, 4);
+  assert.deepEqual(
+    [...AGENT_IDS].sort(),
+    ["saat-biology", "saat-chemistry", "saat-mathematics", "saat-physics"],
+  );
+  for (const agentId of AGENT_IDS) {
+    assert.equal(agentId.startsWith("saat-"), true);
+    assert.equal(agentId.startsWith("gat-"), false);
+  }
+});
+
+test("every agent owns unique ar/en namespaces and every pair is isolated", () => {
   const namespaces = listAllNamespaces();
-  assert.equal(namespaces.length, 10); // 4 bilingual SAAT agents + 2 single-language GAT agents
+  assert.equal(namespaces.length, 8); // 4 SAAT agents x 2 languages each
+
+  for (const agentId of AGENT_IDS) {
+    assert.deepEqual(
+      listAllNamespaces()
+        .filter((entry) => entry.agentId === agentId)
+        .map((entry) => entry.language)
+        .sort(),
+      ["ar", "en"],
+    );
+  }
+
   assert.equal(new Set(namespaces.map((entry) => entry.namespace)).size, namespaces.length);
 
   for (let left = 0; left < AGENT_IDS.length; left += 1) {
@@ -33,35 +55,39 @@ test("all six agents own unique namespaces and every pair is isolated", () => {
   }
 });
 
-test("Einstein_2027 is accepted only by SAAT and quarantined when targeted at GAT", () => {
-  const saat = resolveAgentRouting({
-    agentId: "saat-physics",
-    language: "ar",
-    sourceLabel: "Einstein_2027",
-  });
-  assert.equal(saat.ok, true);
-
-  for (const agentId of ["gat-arabic", "gat-english"] as const) {
-    const rejected = resolveAgentRouting({
-      agentId,
-      language: agentId === "gat-arabic" ? "ar" : "en",
-      sourceLabel: "Einstein_2027",
-    });
-    assert.deepEqual(rejected, {
-      ok: false,
-      reason: "einstein_source_is_saat_only",
-      quarantine: true,
-    });
+test("Einstein_2027 is accepted by every SAAT agent", () => {
+  for (const agentId of AGENT_IDS) {
+    for (const language of ["ar", "en"] as const) {
+      const result = resolveAgentRouting({ agentId, language, sourceLabel: "Einstein_2027" });
+      assert.equal(result.ok, true);
+    }
   }
 });
 
-test("GAT Arabic and GAT English reject each other's language and namespaces", () => {
-  assert.equal(resolveAgentRouting({ agentId: "gat-arabic", language: "en" }).ok, false);
-  assert.equal(resolveAgentRouting({ agentId: "gat-english", language: "ar" }).ok, false);
-  assert.equal(
-    assertNamespaceOwnedByAgent(deriveNamespace("gat-english", "en"), "gat-arabic", "ar"),
-    false,
-  );
+test("GAT-labeled requests are rejected and quarantined, never receiving Einstein data", () => {
+  for (const agentId of ["gat-arabic", "gat-english"]) {
+    for (const language of ["ar", "en"] as const) {
+      // Without a source label: still rejected and quarantined, not silently 404'd.
+      assert.deepEqual(resolveAgentRouting({ agentId, language }), {
+        ok: false,
+        reason: "gat_agent_retired",
+        quarantine: true,
+      });
+
+      // Carrying SAAT-only Einstein_2027 data: rejected and quarantined, never
+      // relabelled onto a SAAT agent and never allowed through as GAT content.
+      assert.deepEqual(
+        resolveAgentRouting({ agentId, language, sourceLabel: "Einstein_2027" }),
+        { ok: false, reason: "gat_agent_retired", quarantine: true },
+      );
+    }
+  }
+});
+
+test("verbal_quantitative is not a valid subject and gat-* IDs are not valid agent IDs", () => {
+  assert.equal((AGENT_IDS as readonly string[]).includes("gat-arabic"), false);
+  assert.equal((AGENT_IDS as readonly string[]).includes("gat-english"), false);
+  assert.equal(resolveAgentRouting({ agentId: "verbal_quantitative", language: "ar" }).ok, false);
 });
 
 test("retrieval filters are derived from agent identity, not client exam or subject claims", () => {
@@ -86,6 +112,11 @@ test("invalid agent IDs and languages are rejected", () => {
     reason: "invalid_language",
     quarantine: false,
   });
+});
+
+test("namespace ownership assertion rejects a legacy GAT namespace against any SAAT agent", () => {
+  assert.equal(assertNamespaceOwnedByAgent("gat.verbal_quantitative.ar", "saat-mathematics", "ar"), false);
+  assert.equal(assertNamespaceOwnedByAgent(deriveNamespace("saat-physics", "en"), "saat-physics", "en"), true);
 });
 
 test("translated English is never initially approved and only approved chunks are retrievable", () => {
@@ -113,14 +144,4 @@ test("PDF validation supports Arabic filenames while blocking traversal and inva
   assert.equal(validatePdfUpload({ mimeType: "application/pdf", byteSize: 1, filename: "كيمياء.pdf" }).ok, true);
   assert.equal(validatePdfUpload({ mimeType: "text/plain", byteSize: 1, filename: "notes.pdf" }).ok, false);
   assert.equal(validatePdfUpload({ mimeType: "application/pdf", byteSize: MAX_AGENT_PDF_BYTES + 1, filename: "notes.pdf" }).ok, false);
-});
-
-test("no SAAT agent can own any GAT namespace", () => {
-  const saatAgents = AGENT_IDS.filter((id) => id.startsWith("saat-"));
-  const gatAgents = AGENT_IDS.filter((id) => id.startsWith("gat-"));
-  for (const saat of saatAgents) {
-    for (const gat of gatAgents) {
-      assert.equal(agentsShareAnyNamespace(saat as AgentId, gat as AgentId), false);
-    }
-  }
 });

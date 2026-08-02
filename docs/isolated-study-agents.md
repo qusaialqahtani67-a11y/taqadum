@@ -1,15 +1,15 @@
 # Isolated study-agent architecture
 
-TAQADUM defines six independent study agents:
+TAQADUM currently defines four independent study agents, all for SAAT:
 
 | Agent ID | Exam | Subject | Retrieval namespaces |
 |---|---|---|---|
 | `saat-mathematics` | SAAT | Mathematics | `saat.mathematics.ar`, `saat.mathematics.en` |
 | `saat-physics` | SAAT | Physics | `saat.physics.ar`, `saat.physics.en` |
-| `saat-chemistry` | SAAT | Chemistry | `saat.chemistry.ar`, `saat.chemistry.en` |
 | `saat-biology` | SAAT | Biology | `saat.biology.ar`, `saat.biology.en` |
-| `gat-arabic` | GAT | Verbal/quantitative | `gat.verbal_quantitative.ar` |
-| `gat-english` | GAT | Verbal/quantitative | `gat.verbal_quantitative.en` |
+| `saat-chemistry` | SAAT | Chemistry | `saat.chemistry.ar`, `saat.chemistry.en` |
+
+GAT currently has no study agents. Its public area contains English and Math sections only. GAT agents may be added later as a separate project, but no GAT request can use a SAAT agent or namespace.
 
 ## Hard isolation
 
@@ -18,7 +18,7 @@ TAQADUM defines six independent study agents:
 - `AgentChunk` uses a composite foreign key to its `AgentDocument`, including `agentId`, `exam`, and `subject`. Cross-agent chunks fail at the database layer.
 - PostgreSQL check constraints bind every agent to its exact exam, subject, language, and namespace.
 - Retrieval must use `buildRetrievalFilter(agentId, language)` and require `reviewStatus = approved`.
-- GAT Arabic and GAT English never share a namespace.
+- GAT has no active study-agent ID or namespace.
 - The four SAAT subjects never share a namespace.
 - `Einstein_2027` is accepted only for SAAT. A GAT upload carrying that source label returns a quarantine response and is never silently relabelled.
 
@@ -61,9 +61,8 @@ A real chat pipeline still needs explicitly selected/configured providers for:
 
 The model gateway must:
 
-1. authenticate the student;
-2. call `requireActiveSubscription`;
-3. derive the retrieval filter server-side;
-4. query only the exact namespace with `reviewStatus = approved`;
-5. include filename and page/timestamp citations in the prompt and response;
-6. return a clear not-configured/no-evidence response rather than answer from another agent or general memory.
+1. authenticate the student with `requireUser` (subscriptions are deferred);
+2. derive the retrieval filter server-side;
+3. query only the exact namespace with `reviewStatus = approved`;
+4. include filename and page/timestamp citations in the prompt and response;
+5. return a clear not-configured/no-evidence response rather than answer from another agent or general memory.

@@ -3,7 +3,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { t } from "@/lib/i18n/t";
 import { notFound } from "next/navigation";
 import { getTrackByCode } from "@/lib/constants";
-import { SubjectGrid } from "@/components/tracks/subject-grid";
+import { StudyAgentGrid } from "@/components/tracks/study-agent-grid";
 
 export default async function SaatArabicPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
@@ -22,7 +22,7 @@ export default async function SaatArabicPage({ params }: { params: Promise<{ loc
         </h1>
         <p className="mt-5 max-w-[50ch] text-muted">{t(trackDict, "track.chooseSubject")}</p>
       </header>
-      <SubjectGrid trackCode="saat_ar" locale={locale} />
+      <StudyAgentGrid trackCode="saat_ar" locale={locale} />
     </div>
   );
 }

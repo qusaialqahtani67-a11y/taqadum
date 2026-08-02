@@ -1,28 +1,12 @@
-import { hasLocale, type Locale } from "@/lib/i18n/config";
-import { getDictionary } from "@/lib/i18n/dictionaries";
-import { t } from "@/lib/i18n/t";
+import { redirect } from "next/navigation";
 import { notFound } from "next/navigation";
-import { getTrackByCode } from "@/lib/constants";
-import { SubjectGrid } from "@/components/tracks/subject-grid";
+import { hasLocale, type Locale } from "@/lib/i18n/config";
+import { gatCanonicalPath } from "@/lib/tracks/redirects";
 
-export default async function GatArabicPage({ params }: { params: Promise<{ locale: string }> }) {
+// GAT no longer has a separate Arabic route — it's one canonical, English-medium
+// page. This route stays only to redirect old links/bookmarks forward.
+export default async function GatArabicRedirect({ params }: { params: Promise<{ locale: string }> }) {
   const { locale: rawLocale } = await params;
   if (!hasLocale(rawLocale)) notFound();
-  const locale = rawLocale as Locale;
-
-  const track = getTrackByCode("gat_ar")!;
-  const trackDict = await getDictionary(track.locale);
-
-  return (
-    <div className="signal-shell py-16 sm:py-24" dir={track.direction} lang={track.locale}>
-      <header className="mb-12 border-b border-border pb-10">
-        <span className="signal-eyebrow">{"//"} {track.code}</span>
-        <h1 className="mt-5 max-w-[15ch] text-[clamp(2.75rem,7vw,5rem)] font-bold leading-[1.16]">
-          {track.nameAr}
-        </h1>
-        <p className="mt-5 max-w-[50ch] text-muted">{t(trackDict, "track.chooseSection")}</p>
-      </header>
-      <SubjectGrid trackCode="gat_ar" locale={locale} />
-    </div>
-  );
+  redirect(gatCanonicalPath(rawLocale as Locale));
 }

@@ -13,28 +13,22 @@ export default async function HomePage({ params }: { params: Promise<{ locale: s
 
   const tracks = [
     {
-      href: `/${locale}/gat-ar`,
-      title: t(dict, "home.gatArTitle"),
-      description: t(dict, "home.gatArDesc"),
+      href: `/${locale}/gat`,
+      title: t(dict, "home.gatTitle"),
+      description: t(dict, "home.gatDesc"),
       accent: "purple" as const,
-    },
-    {
-      href: `/${locale}/gat-en`,
-      title: t(dict, "home.gatEnTitle"),
-      description: t(dict, "home.gatEnDesc"),
-      accent: "teal" as const,
     },
     {
       href: `/${locale}/saat-ar`,
       title: t(dict, "home.saatArTitle"),
       description: t(dict, "home.saatArDesc"),
-      accent: "purple" as const,
+      accent: "teal" as const,
     },
     {
       href: `/${locale}/saat-en`,
       title: t(dict, "home.saatEnTitle"),
       description: t(dict, "home.saatEnDesc"),
-      accent: "teal" as const,
+      accent: "purple" as const,
     },
   ];
 

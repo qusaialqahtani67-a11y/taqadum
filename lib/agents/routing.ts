@@ -1,7 +1,7 @@
-// Pure server-side derivation/routing functions for the six agents. These
-// exist so that exam, subject, language, and namespace are always computed
-// from a trusted agentId (looked up in lib/agents/registry.ts) rather than
-// accepted as separate fields on a request body — a client (or a
+// Pure server-side derivation/routing functions for the four SAAT agents.
+// These exist so that exam, subject, language, and namespace are always
+// computed from a trusted agentId (looked up in lib/agents/registry.ts)
+// rather than accepted as separate fields on a request body — a client (or a
 // compromised/careless caller) can claim any exam/subject/namespace it
 // wants, but those claims are never consulted for anything security- or
 // isolation-relevant.
@@ -13,7 +13,7 @@ import {
   deriveNamespace,
   getAgentDefinition,
   isAgentId,
-  isSaatOnlySourceLabel,
+  isLegacyGatAgentId,
   type AgentId,
   type AgentLanguage,
   type AgentSubject,
@@ -24,7 +24,7 @@ export type RoutingRejectionReason =
   | "invalid_agent_id"
   | "invalid_language"
   | "unsupported_language_for_agent"
-  | "einstein_source_is_saat_only";
+  | "gat_agent_retired";
 
 export type AgentRoutingResult =
   | {
@@ -40,9 +40,11 @@ export type AgentRoutingResult =
       reason: RoutingRejectionReason;
       /**
        * True when the rejected input must be quarantined rather than merely
-       * declined — set for the Einstein_2027-on-a-GAT-agent case. Quarantine
-       * means: store/flag it as rejected input for review, never silently
-       * drop it and never auto-correct its exam/subject to make it fit.
+       * declined — set whenever a request is labelled for the retired GAT
+       * domain (a legacy gat-arabic/gat-english agentId, with or without an
+       * Einstein_2027 source label). Quarantine means: store/flag it as
+       * rejected input for review, never silently drop it and never
+       * auto-correct its agentId/exam/subject to make it fit.
        */
       quarantine: boolean;
     };
@@ -58,6 +60,14 @@ export function resolveAgentRouting(input: {
   language: unknown;
   sourceLabel?: string | null;
 }): AgentRoutingResult {
+  if (isLegacyGatAgentId(input.agentId)) {
+    // GAT is retired from the active domain. A request naming a legacy GAT
+    // agentId is never routed — not even to reject it as a generic invalid
+    // ID — so it is always flagged for quarantine, especially when it is
+    // trying to smuggle SAAT-only Einstein_2027 material onto a GAT label.
+    return { ok: false, reason: "gat_agent_retired", quarantine: true };
+  }
+
   if (!isAgentId(input.agentId)) {
     return { ok: false, reason: "invalid_agent_id", quarantine: false };
   }
@@ -72,14 +82,12 @@ export function resolveAgentRouting(input: {
     return { ok: false, reason: "unsupported_language_for_agent", quarantine: false };
   }
 
+  // input.sourceLabel is not otherwise checked here: every agent reachable
+  // past the isLegacyGatAgentId/isAgentId guards above is SAAT, so
+  // Einstein_2027 (SAAT-only, see registry.ts) is always valid for it. A
+  // sourceLabel targeting the retired GAT domain never reaches this point —
+  // it was already rejected and quarantined above.
   const agent = getAgentDefinition(agentId);
-
-  if (input.sourceLabel && isSaatOnlySourceLabel(input.sourceLabel) && agent.exam !== "SAAT") {
-    // Never relabel: we do not swap this document onto a SAAT agent on the
-    // caller's behalf. It is rejected against the GAT agent it was actually
-    // targeted at, and flagged for quarantine.
-    return { ok: false, reason: "einstein_source_is_saat_only", quarantine: true };
-  }
 
   return {
     ok: true,
