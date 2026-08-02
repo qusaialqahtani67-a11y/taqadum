@@ -1,8 +1,6 @@
-// TAQADUM — Release 1 (GAT practice platform) schema.
-// NOTE: role/track/section/status/mode fields are typed as String (not Prisma `enum`)
-// so this schema stays portable between local SQLite dev and production PostgreSQL
-// (SQLite has no native enum type). Allowed values are enforced in the app layer
-// (see lib/constants.ts + Zod schemas), not the database.
+// TAQADUM production schema hosted on Supabase PostgreSQL.
+// role/track/section/status/mode fields remain Strings so allowed values can be
+// enforced consistently in the application layer (lib/constants.ts + Zod schemas).
 
 generator client {
   provider = "prisma-client"
@@ -10,7 +8,7 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
 }
 
 model User {
