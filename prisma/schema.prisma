@@ -25,6 +25,8 @@ model User {
   auditLogs       AuditLog[]
   verificationTokens VerificationToken[]
   loginAttempts   LoginAttempt[]
+  purchases              Purchase[]
+  subscriptionEntitlement SubscriptionEntitlement?
 }
 
 // Custom verification-token model (not tied to any auth adapter) used for
@@ -182,4 +184,70 @@ model AuditLog {
   targetId  String?
   metadata  String? // JSON-encoded; kept as String for SQLite/Postgres portability
   createdAt DateTime @default(now())
+}
+
+// --- Subscription entitlement core -----------------------------------------
+// Provider-neutral: no payment provider is chosen or integrated here. These
+// models exist so a future, explicitly-verified provider integration (see
+// lib/subscription/provider-adapter.ts and docs/subscription-provider-contract.md)
+// has somewhere safe and idempotent to record purchases, raw events, and the
+// resulting access window. status/provider/type fields stay String, enforced
+// in the application layer, consistent with the rest of this schema.
+
+model Purchase {
+  id                 String   @id @default(cuid())
+  userId             String
+  user               User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  provider           String // provider slug, e.g. "stripe" | "tap" | "moyasar" — set once a provider is integrated
+  providerPaymentId  String // provider's unique id for this payment/charge; idempotency key together with provider
+  providerCustomerId String?
+  status             String   @default("pending") // pending | completed | refunded | failed
+  amountCents        Int? // provider-reported amount; never invented locally
+  currency           String? // provider-reported ISO currency code
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  events       PaymentEvent[]
+  entitlements SubscriptionEntitlement[] @relation("PurchaseEntitlements")
+
+  @@unique([provider, providerPaymentId])
+  @@index([userId])
+}
+
+// Append-only audit trail of verified provider events. (provider, providerEventId)
+// is the idempotency key that lets webhook retries safely replay without
+// double-granting access — see lib/subscription/persistence.ts.
+model PaymentEvent {
+  id              String    @id @default(cuid())
+  provider        String
+  providerEventId String // provider's unique id for this event/notification
+  type            String // e.g. purchase.completed | purchase.refunded
+  payload         String? // JSON-encoded verified payload; kept as String for SQLite/Postgres portability
+  purchaseId      String?
+  purchase        Purchase? @relation(fields: [purchaseId], references: [id], onDelete: SetNull)
+  receivedAt      DateTime  @default(now())
+  processedAt     DateTime?
+
+  @@unique([provider, providerEventId])
+  @@index([purchaseId])
+}
+
+// One row per user: the current authoritative access window. Renewals stack
+// on top of the current expiry (see computeRenewalWindow in
+// lib/subscription/domain.ts) rather than overwriting it.
+model SubscriptionEntitlement {
+  id             String    @id @default(cuid())
+  userId         String    @unique
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  status         String    @default("active") // active | expired | revoked
+  startsAt       DateTime
+  expiresAt      DateTime
+  lastPurchaseId String?
+  lastPurchase   Purchase? @relation("PurchaseEntitlements", fields: [lastPurchaseId], references: [id], onDelete: SetNull)
+  revokedAt      DateTime?
+  revokedReason  String?
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([status, expiresAt])
 }

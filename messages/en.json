@@ -160,6 +160,18 @@
     "correctChoice": "Correct choice",
     "confirmArchive": "Archive this question? It will no longer be used in new sessions."
   },
+  "subscription": {
+    "title": "Subscription",
+    "statusActive": "Your subscription is active",
+    "statusExpired": "Your subscription has expired",
+    "statusRevoked": "Your subscription access was revoked",
+    "statusNone": "You don't have a subscription yet",
+    "expiresOn": "Access until {date}",
+    "revokedReason": "Reason: {reason}",
+    "checkoutUnavailableTitle": "Checkout isn't available yet",
+    "checkoutUnavailableBody": "Online payment isn't connected to TAQADUM yet, so subscriptions can't be purchased on this page right now. Pricing will be published here once a payment provider is configured.",
+    "backHome": "Back to home"
+  },
   "legal": {
     "disclaimer": "TAQADUM is an independent exam-preparation platform and is not affiliated with, sponsored by, or endorsed by Qiyas or the official testing authority.",
     "terms": "Terms of Service",
